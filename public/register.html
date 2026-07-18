@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create your vault — SecureVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+
+<body>
+
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <div class="auth-side-content">
+        <div class="seal">
+          <div class="seal-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+        </div>
+        <h2>Every document sealed the moment it's yours.</h2>
+        <p>Your vault ID, password hash, and files are never shared without your say-so. Set it up once, use it for
+          everything official.</p>
+        <div class="auth-quote">"Stopped emailing myself PDFs of my own ID. Everything's just... here now." — an early
+          user</div>
+      </div>
+    </div>
+
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          SecureVault
+        </div>
+        <h1>Create your vault</h1>
+        <p class="lede">Takes about a minute. No documents required to sign up.</p>
+
+        <form id="register-form" novalidate>
+          <div class="field" id="field-fullName">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Jayesh Pote" autocomplete="name" required />
+            <div class="field-error">Enter your full name.</div>
+          </div>
+
+          <div class="field" id="field-email">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            <div class="field-error">Enter a valid email address.</div>
+          </div>
+
+          <div class="field" id="field-phone">
+            <label for="phone">Phone number <span
+                style="color:var(--text-faint); font-weight:400;">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel" />
+          </div>
+
+          <div class="field" id="field-password">
+            <label for="password">Password</label>
+            <div class="password-row">
+              <input type="password" id="password" name="password" placeholder="At least 8 characters"
+                autocomplete="new-password" required />
+              <button type="button" class="password-toggle" id="toggle-password" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="strength-meter" id="strength-meter"><span></span><span></span><span></span></div>
+            <div class="field-hint" id="strength-hint">Use 8+ characters with a number.</div>
+            <div class="field-error">Password must be 8+ characters with a number.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Create my vault</button>
+        </form>
+
+        <div class="auth-switch">Already have a vault? <a href="/login.html">Log in</a></div>
+
+        <div class="trust-row">
+          <span class="pill pill-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>Bcrypt hashed</span>
+          <span class="pill pill-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" />
+            </svg>JWT sessions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+
+</html>

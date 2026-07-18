@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your vault — SecureVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      SecureVault
+    </div>
+
+    <nav class="side-nav">
+      <div class="side-link active" data-filter-type="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+        All documents <span class="count" id="count-all">0</span>
+      </div>
+      <div class="side-link" data-filter-type="starred">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 17.3 6.2 21l1.6-6.9L2 9.2l7-.6L12 2l3 6.6 7 .6-5.8 4.9 1.6 6.9Z"/></svg>
+        Starred <span class="count" id="count-starred">0</span>
+      </div>
+    </nav>
+
+    <div class="side-categories">
+      <div class="side-heading">Categories</div>
+      <nav class="side-nav" id="category-nav">
+        <!-- filled by JS -->
+      </nav>
+    </div>
+
+    <div class="storage-widget">
+      <div class="storage-widget-top"><span>Storage used</span><span id="storage-text">0 KB</span></div>
+      <div class="storage-bar"><div class="storage-bar-fill" id="storage-bar-fill" style="width:2%"></div></div>
+    </div>
+
+    <div class="sidebar-user" id="user-menu-trigger">
+      <div class="avatar" id="user-avatar">?</div>
+      <div style="overflow:hidden;">
+        <div class="sidebar-user-name" id="user-name">Loading…</div>
+        <div class="sidebar-user-id" id="user-vault-id">SV-000000</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="greeting">Your vault</h1>
+        <p class="sub">Everything you've sealed, organized in one place.</p>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="search-input" placeholder="Search by title, issuer, or notes…" />
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="icon-btn" id="logout-btn" title="Log out" aria-label="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+        <button class="btn btn-primary" id="open-upload-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+          Upload document
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="label">Total documents</div>
+        <div class="value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Sealed &amp; verified</div>
+        <div class="value gold" id="stat-verified">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Categories in use</div>
+        <div class="value blue" id="stat-categories">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Storage used</div>
+        <div class="value green" id="stat-storage">0 KB</div>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filter-chips">
+      <div class="chip active" data-category="All">All</div>
+      <div class="chip" data-category="Identity">Identity</div>
+      <div class="chip" data-category="Education">Education</div>
+      <div class="chip" data-category="Financial">Financial</div>
+      <div class="chip" data-category="Property">Property</div>
+      <div class="chip" data-category="Insurance">Insurance</div>
+      <div class="chip" data-category="Medical">Medical</div>
+      <div class="chip" data-category="Vehicle">Vehicle</div>
+      <div class="chip" data-category="Other">Other</div>
+    </div>
+
+    <div class="doc-grid" id="doc-grid">
+      <!-- filled by JS -->
+    </div>
+  </main>
+</div>
+
+<!-- Upload modal -->
+<div class="modal-backdrop" id="upload-modal" style="display:none;">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Upload a document</h2>
+      <button class="icon-btn" id="close-upload-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form id="upload-form">
+      <div class="dropzone" id="dropzone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <div class="dz-title">Click to choose a file, or drag it here</div>
+        <div class="dz-sub">PDF, JPG, PNG, WEBP, or DOCX — up to 10MB</div>
+        <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx" hidden />
+      </div>
+
+      <div class="field" id="field-title">
+        <label for="doc-title">Document title</label>
+        <input type="text" id="doc-title" placeholder="e.g. Passport, 10th Marksheet" required />
+        <div class="field-error">Give this document a title.</div>
+      </div>
+
+      <div class="field">
+        <label for="doc-category">Category</label>
+        <select id="doc-category">
+          <option>Identity</option>
+          <option>Education</option>
+          <option>Financial</option>
+          <option>Property</option>
+          <option>Insurance</option>
+          <option>Medical</option>
+          <option>Vehicle</option>
+          <option selected>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="doc-issuer">Issuing authority <span style="color:var(--text-faint); font-weight:400;">(optional)</span></label>
+        <input type="text" id="doc-issuer" placeholder="e.g. Regional Passport Office" />
+      </div>
+
+      <div class="field">
+        <label for="doc-notes">Notes <span style="color:var(--text-faint); font-weight:400;">(optional)</span></label>
+        <textarea id="doc-notes" rows="2" placeholder="Anything worth remembering about this document"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-block" id="cancel-upload">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block" id="upload-submit-btn">Seal &amp; save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Preview modal -->
+<div class="modal-backdrop" id="preview-modal" style="display:none;">
+  <div class="modal preview-modal">
+    <div class="modal-head">
+      <h2 id="preview-title">Document</h2>
+      <button class="icon-btn" id="close-preview-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="preview-frame" id="preview-frame"></div>
+    <div id="preview-details"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary btn-block" id="preview-download-btn">Download</button>
+      <button class="btn btn-danger btn-block" id="preview-delete-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
